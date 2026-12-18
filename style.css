@@ -79,3 +79,11 @@ body {
     transform: scale(1.2);
     transition: 1s;
 }
+.selected{
+    border: 3px solid purple;
+}
+.card-body{
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}

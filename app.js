@@ -92,6 +92,7 @@ function logIn() {
 }
 
 // POST PAGE
+var cardBg = "";
 function deletePost() {
     var card = event.target.parentNode.parentNode.parentNode
     card.remove()
@@ -111,8 +112,9 @@ function post() {
         var posts = JSON.parse(localStorage.getItem("allPosts")) || [];
         
         var newPost = {
-            title: title.value,
-            desc: desc.value,
+            title: title.value.trim(),
+            desc: desc.value.trim(),
+            img: cardBg,
             date: date.toLocaleDateString()
         };
 
@@ -137,7 +139,7 @@ window.onload = function() {
         var savedPosts = JSON.parse(localStorage.getItem("allPosts")) || [];
 
         postsContainer.innerHTML = "";
-        for (var i = 0; i < savedPosts.length; i++) {
+        for (var i = savedPosts.length -1; i >= 0 ; i--) {
             if (savedPosts[i].title && savedPosts[i].desc) {
                 postsContainer.innerHTML += `
                     <div class="mb-3">
@@ -168,7 +170,11 @@ window.onload = function() {
     }
 };
 
-function selectImg (src) {
-    console.log(src);
-    
+function selectImg (e, src) {
+    cardBg = src;
+    var postImg = document.getElementsByClassName("postImg")
+    for (var i = 0; i < postImg.length; i++) {
+        postImg[i].classList.remove = ("selected")
+    }
+    event.target.classList.add("selected")
 } 
