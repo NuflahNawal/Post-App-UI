@@ -87,3 +87,33 @@ body {
     background-size: cover;
     background-position: center;
 }
+
+.card-body {
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    min-height: 180px;
+}
+
+.post-overlay {
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.post-text-light .post-overlay {
+    color: #ffffff;
+    background: rgba(0, 0, 0, 0.45);
+}
+
+.post-text-light .blockquote-footer {
+    color: #e5e7eb;
+}
+
+.post-text-dark .post-overlay {
+    color: #111827;
+    background: rgba(255, 255, 255, 0.72);
+}
+
+.post-text-dark .blockquote-footer {
+    color: #374151;
+}
